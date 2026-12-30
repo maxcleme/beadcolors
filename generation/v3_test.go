@@ -43,3 +43,25 @@ func TestV3(t *testing.T) {
 		})
 	}
 }
+
+func TestGetCurrentSymbolBounds(t *testing.T) {
+	if _, err := getCurrentSymbol(0); err != nil {
+		t.Errorf("getCurrentSymbol(0) unexpected error: %v", err)
+	}
+	if _, err := getCurrentSymbol(len(symbols) - 1); err != nil {
+		t.Errorf("getCurrentSymbol(last) unexpected error: %v", err)
+	}
+	for _, index := range []int{-1, len(symbols), len(symbols) + 10} {
+		if _, err := getCurrentSymbol(index); err == nil {
+			t.Errorf("getCurrentSymbol(%d) expected error, got nil", index)
+		}
+	}
+}
+
+func TestV3InvalidIndexReturnsError(t *testing.T) {
+	for _, index := range []int{-1, len(symbols), len(symbols) + 1} {
+		if _, err := V3(171, 38, 144, index); err == nil {
+			t.Errorf("V3(index=%d) expected error, got nil", index)
+		}
+	}
+}

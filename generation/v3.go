@@ -945,7 +945,7 @@ func V3(rgbR, rgbG, rgbB, index int) ([]string, error) {
 
 // Gets symbol for this row based on the index provided
 func getCurrentSymbol(index int) (string, error) {
-	if len(symbols) < index {
+	if index < 0 || index >= len(symbols) {
 		return "", errors.New("no symbol with index found")
 	}
 
